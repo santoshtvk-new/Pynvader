@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pynvader Score - {{ score_data['player_name'] }}</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="share-page">
+    <div class="share-container">
+        <h1>Pynvader</h1>
+        <div class="score-card">
+            <h2>Player: <span class="highlight">{{ score_data['player_name'] }}</span></h2>
+            <p>Score: <span class="highlight-score">{{ score_data['score'] }}</span></p>
+            <p>Reached Round: {{ score_data['round_reached'] }}</p>
+            <p class="timestamp">Played on: {{ score_data['timestamp'] }}</p>
+        </div>
+        <a href="/" class="btn">Play Pynvader Now!</a>
+    </div>
+</body>
+</html>

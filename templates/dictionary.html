@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pynvader - Code Dictionary</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="dict-page">
+    <div class="dict-container">
+        <h1>Code Dictionary</h1>
+        <p class="dict-subtitle">Learn the keywords and modules you encounter in the game!</p>
+        
+        <div class="dict-grid">
+            {% for word in words %}
+            <div class="dict-card">
+                <div class="dict-header">
+                    <span class="dict-term">{{ word.term }}</span>
+                    <span class="dict-pill {% if word.lang == 'Python' %}python-pill{% else %}other-pill{% endif %}">
+                        {{ word.lang }}
+                    </span>
+                </div>
+                <div class="dict-desc">{{ word.desc }}</div>
+                <div class="dict-round">Appears in Round {{ word.round }}</div>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <div class="dict-footer">
+            <a href="/" class="btn">Back to Game</a>
+        </div>
+    </div>
+</body>
+</html>
